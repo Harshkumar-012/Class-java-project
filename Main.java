@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.Locale;
 
 // ABSTRACT CLASS
-abstract class NutritionItem {
+abstract class NutritionItem{
     private String name;
     private double calories;
     private double protein;
@@ -10,8 +10,7 @@ abstract class NutritionItem {
     private double fat;
     private String servingSize;
 
-    NutritionItem(String name, double calories, double protein,
-                  double carbs, double fat, String servingSize) {
+    NutritionItem(String name,double calories,double protein,double carbs,double fat,String servingSize){
         this.name = name;
         this.calories = calories;
         this.protein = protein;
@@ -20,27 +19,27 @@ abstract class NutritionItem {
         this.servingSize = servingSize;
     }
 
-    public String getName() {
+    public String getName(){
         return name;
     }
 
-    public double getCalories() {
+    public double getCalories(){
         return calories;
     }
 
-    public double getProtein() {
+    public double getProtein(){
         return protein;
     }
 
-    public double getCarbs() {
+    public double getCarbs(){
         return carbs;
     }
 
-    public double getFat() {
+    public double getFat(){
         return fat;
     }
 
-    public String getServingSize() {
+    public String getServingSize(){
         return servingSize;
     }
 
@@ -48,16 +47,14 @@ abstract class NutritionItem {
 }
 
 // INHERITANCE
-class Food extends NutritionItem {
+class Food extends NutritionItem{
 
-    Food(String name, double calories, double protein,
-         double carbs, double fat, String servingSize) {
-        super(name, calories, protein, carbs, fat, servingSize);
+    Food(String name,double calories,double protein,double carbs,double fat,String servingSize){
+        super(name,calories,protein,carbs,fat,servingSize);
     }
 
     // POLYMORPHISM
-    @Override
-    void displayDetails() {
+    void displayDetails(){
         System.out.println("Food: " + getName());
         System.out.println("Serving: " + getServingSize());
         System.out.println("Calories: " + Main.format(getCalories()));
@@ -69,107 +66,108 @@ class Food extends NutritionItem {
 }
 
 // MEAL ENTRY CLASS
-class MealEntry {
+class MealEntry{
     private NutritionItem food;
     private double quantity;
 
-    MealEntry(NutritionItem food, double quantity) {
+    MealEntry(NutritionItem food,double quantity){
         this.food = food;
         this.quantity = quantity;
     }
 
-    public double getCalories() {
-        return food.getCalories() * quantity;
+    public double getCalories(){
+        return food.getCalories()*quantity;
     }
 
-    public double getProtein() {
-        return food.getProtein() * quantity;
+    public double getProtein(){
+        return food.getProtein()*quantity;
     }
 
-    public double getCarbs() {
-        return food.getCarbs() * quantity;
+    public double getCarbs(){
+        return food.getCarbs()*quantity;
     }
 
-    public double getFat() {
-        return food.getFat() * quantity;
+    public double getFat(){
+        return food.getFat()*quantity;
     }
 
-    public String getFoodName() {
+    public String getFoodName(){
         return food.getName();
     }
 
-    public double getQuantity() {
+    public double getQuantity(){
         return quantity;
     }
 }
 
 // MEAL CLASS
-class Meal {
+class Meal{
     private String mealName;
     private MealEntry[] entries;
     private int count;
 
-    Meal(String mealName) {
+    Meal(String mealName){
         this.mealName = mealName;
         entries = new MealEntry[100];
         count = 0;
     }
 
-    public void addFood(NutritionItem food, double quantity) {
-        if (count < entries.length) {
-            entries[count] = new MealEntry(food, quantity);
+    public void addFood(NutritionItem food,double quantity){
+        if (count<entries.length){
+            entries[count] = new MealEntry(food,quantity);
             count++;
             System.out.println("Food added successfully!");
-        } else {
+        } 
+        else{
             System.out.println("Meal is full!");
         }
     }
 
-    public String getMealName() {
+    public String getMealName(){
         return mealName;
     }
 
-    public double getTotalCalories() {
+    public double getTotalCalories(){
         double total = 0;
-        for (int i = 0; i < count; i++) {
+        for (int i=0;i<count;i++){
             total += entries[i].getCalories();
         }
         return total;
     }
 
-    public double getTotalProtein() {
+    public double getTotalProtein(){
         double total = 0;
-        for (int i = 0; i < count; i++) {
+        for (int i=0;i<count;i++){
             total += entries[i].getProtein();
         }
         return total;
     }
 
-    public double getTotalCarbs() {
+    public double getTotalCarbs(){
         double total = 0;
-        for (int i = 0; i < count; i++) {
-            total += entries[i].getCarbs();
+        for (int i=0;i<count;i++) {
+            total+=entries[i].getCarbs();
         }
         return total;
     }
 
-    public double getTotalFat() {
+    public double getTotalFat(){
         double total = 0;
-        for (int i = 0; i < count; i++) {
+        for (int i=0;i<count;i++) {
             total += entries[i].getFat();
         }
         return total;
     }
 
-    public void displayMeal() {
-        System.out.println("\n" + mealName + " Summary");
+    public void displayMeal(){
+        System.out.println("\n"+mealName+"Summary");
 
         if (count == 0) {
             System.out.println("No food added yet.");
             return;
         }
 
-        for (int i = 0; i < count; i++) {
+        for (int i=0;i<count;i++){
             System.out.println(entries[i].getFoodName()
                     + " x " + Main.format(entries[i].getQuantity()));
         }
@@ -182,83 +180,84 @@ class Meal {
 }
 
 // NUTRITION TARGET CLASS
-class NutritionTarget {
+class NutritionTarget{
     private double calories;
     private double protein;
     private double carbs;
     private double fat;
 
-    NutritionTarget(double calories, double protein,
-                    double carbs, double fat) {
+    NutritionTarget(double calories,double protein,double carbs,double fat) {
         this.calories = calories;
         this.protein = protein;
         this.carbs = carbs;
         this.fat = fat;
     }
 
-    public void compare(String name, double target, double actual) {
+    public void compare(String name,double target,double actual) {
         System.out.println("\n" + name);
         System.out.println("Target: " + Main.format(target));
         System.out.println("Consumed: " + Main.format(actual));
 
         double remaining = target - actual;
 
-        if (remaining > 0.000001) {
+        if (remaining > 0.000001){
             System.out.println("Remaining: " + Main.format(remaining));
-        } else if (remaining < -0.000001) {
+        } 
+        else if (remaining < -0.000001) {
             System.out.println("Exceeded: " + Main.format(-remaining));
-        } else {
+        }
+        else {
             System.out.println("Target Achieved!");
         }
     }
 
-    public void compareAll(double cal, double pro,
-                           double carb, double fat) {
-        compare("Calories", calories, cal);
-        compare("Protein", protein, pro);
-        compare("Carbs", carbs, carb);
-        compare("Fat", this.fat, fat);
+    public void compareAll(double cal,double pro,double carb,double fat) {
+        compare("Calories",calories,cal);
+        compare("Protein",protein,pro);
+        compare("Carbs",carbs,carb);
+        compare("Fat",this.fat,fat);
     }
 }
 
 // MAIN CLASS
-public class Main {
+public class Main{
 
     static Scanner sc = new Scanner(System.in);
 
     // DECIMAL FORMATTING
-    public static String format(double value) {
-        return String.format(Locale.US, "%.2f", value);
+    public static String format(double value){
+        return String.format(Locale.US, "%.2f",value);
     }
 
     // INTEGER INPUT VALIDATION
-    static int readInt() {
-        while (true) {
+    static int readInt(){
+        while (true){
             String input = sc.nextLine();
 
-            try {
+            try{
                 return Integer.parseInt(input);
-            } catch (NumberFormatException e) {
+            } catch(NumberFormatException e){
                 System.out.print("Enter a valid whole number: ");
             }
         }
     }
 
     // DOUBLE INPUT VALIDATION
-    static double readDouble() {
-        while (true) {
+    static double readDouble(){
+        while (true){
             String input = sc.nextLine();
 
-            try {
+            try{
                 double value = Double.parseDouble(input);
 
-                if (Double.isFinite(value)) {
+                if(Double.isFinite(value)){
                     return value;
                 }
 
                 System.out.print("Enter a valid finite number: ");
 
-            } catch (NumberFormatException e) {
+            }
+            catch(NumberFormatException e){
                 System.out.print("Enter a valid number: ");
             }
         }
@@ -281,7 +280,7 @@ public class Main {
 
     static NutritionTarget target = null;
 
-    static void displayMenu() {
+    static void displayMenu(){
         System.out.println("\n===== MEAL NUTRITION SYSTEM =====");
         System.out.println("1. View Food Catalogue");
         System.out.println("2. Add Food to Meal");
@@ -295,13 +294,13 @@ public class Main {
     static void displayCatalogue() {
         System.out.println("\n===== FOOD CATALOGUE =====");
 
-        for (int i = 0; i < catalogue.length; i++) {
+        for (int i=0;i<catalogue.length;i++) {
             System.out.println((i + 1) + ".");
             catalogue[i].displayDetails();
         }
     }
 
-    static void addFood() {
+    static void addFood(){
         displayCatalogue();
 
         System.out.print("Select food number: ");
@@ -320,7 +319,7 @@ public class Main {
         System.out.print("Enter meal number: ");
         int mealNumber = readInt();
 
-        if (mealNumber < 1 || mealNumber > meals.length) {
+        if (mealNumber < 1 || mealNumber > meals.length){
             System.out.println("Invalid meal number!");
             return;
         }
@@ -328,7 +327,7 @@ public class Main {
         System.out.print("Enter quantity in servings: ");
         double quantity = readDouble();
 
-        if (quantity <= 0) {
+        if (quantity <= 0){
             System.out.println("Invalid quantity!");
             return;
         }
@@ -338,7 +337,7 @@ public class Main {
         );
     }
 
-    static void dailySummary() {
+    static void dailySummary(){
         double cal = 0;
         double pro = 0;
         double carb = 0;
@@ -346,9 +345,8 @@ public class Main {
 
         System.out.println("\n===== DAILY SUMMARY =====");
 
-        for (int i = 0; i < meals.length; i++) {
+        for (int i=0;i<meals.length;i++){
             meals[i].displayMeal();
-
             cal += meals[i].getTotalCalories();
             pro += meals[i].getTotalProtein();
             carb += meals[i].getTotalCarbs();
@@ -362,7 +360,7 @@ public class Main {
         System.out.println("Fat: " + format(fat));
     }
 
-    static void setTarget() {
+    static void setTarget(){
         System.out.print("Enter Calories Target: ");
         double cal = readDouble();
 
@@ -375,17 +373,17 @@ public class Main {
         System.out.print("Enter Fat Target: ");
         double fat = readDouble();
 
-        if (cal <= 0 || pro <= 0 || carb <= 0 || fat <= 0) {
+        if (cal<=0 || pro<=0 || carb<=0 || fat<=0) {
             System.out.println("Invalid target! Values must be positive.");
             return;
         }
 
-        target = new NutritionTarget(cal, pro, carb, fat);
+        target = new NutritionTarget(cal,pro,carb,fat);
         System.out.println("Nutrition Target Set Successfully!");
     }
 
-    static void compareTarget() {
-        if (target == null) {
+    static void compareTarget(){
+        if (target == null){
             System.out.println("Please set nutrition target first!");
             return;
         }
@@ -395,25 +393,25 @@ public class Main {
         double carb = 0;
         double fat = 0;
 
-        for (int i = 0; i < meals.length; i++) {
+        for (int i=0;i<meals.length;i++){
             cal += meals[i].getTotalCalories();
             pro += meals[i].getTotalProtein();
             carb += meals[i].getTotalCarbs();
             fat += meals[i].getTotalFat();
         }
 
-        target.compareAll(cal, pro, carb, fat);
+        target.compareAll(cal,pro,carb,fat);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
 
         int choice;
 
-        do {
+        do{
             displayMenu();
             choice = readInt();
 
-            switch (choice) {
+            switch(choice){
 
                 case 1:
                     displayCatalogue();
@@ -443,7 +441,7 @@ public class Main {
                     System.out.println("Invalid Choice!");
             }
 
-        } while (choice != 6);
+        }while(choice != 6);
 
         sc.close();
     }
